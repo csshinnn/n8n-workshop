@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>n8n Workshop — Lab Guide</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#F6F7F9;
+    --panel:#FFFFFF;
+    --ink:#15171C;
+    --muted:#5C6470;
+    --faint:#8A93A0;
+    --line:#E4E7EC;
+    --accent:#EA4B71;      /* n8n coral */
+    --accent-ink:#C42E56;
+    --ok:#0E9F6E;
+    --ok-bg:#E7F6EF;
+    --code-bg:#15171C;
+    --code-ink:#E7EAF0;
+    --code-accent:#FF8FAE;
+    --radius:14px;
+    --wire:#EBB7C6;
+    --display:'Space Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;
+    --body:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    --mono:'JetBrains Mono',ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent-ink);text-underline-offset:2px}
+
+  header.bar{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.85);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .bar-inner{max-width:860px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:14px}
+  .mark{display:flex;align-items:center;gap:9px;font-family:var(--display);font-weight:700;letter-spacing:-.01em;font-size:16px}
+  .mark .dot{width:11px;height:11px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(234,75,113,.15)}
+  .mark small{font-family:var(--body);font-weight:500;color:var(--faint);font-size:12.5px;letter-spacing:0}
+  .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+  .prog-track{width:96px;height:6px;border-radius:99px;background:var(--line);overflow:hidden}
+  .prog-fill{height:100%;width:0;background:var(--accent);border-radius:99px;transition:width .35s ease}
+
+  main{max-width:860px;margin:0 auto;padding:0 20px 96px}
+  .hero{padding:56px 0 28px;border-bottom:1px solid var(--line)}
+  .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent-ink);margin:0 0 14px}
+  h1{font-family:var(--display);font-weight:700;font-size:clamp(30px,6vw,46px);line-height:1.05;letter-spacing:-.02em;margin:0 0 16px}
+  h1 em{font-style:normal;color:var(--accent)}
+  .lede{font-size:17px;color:var(--muted);max-width:62ch;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{font-size:12.5px;font-weight:500;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:5px 12px}
+  .chip b{color:var(--ink);font-weight:600}
+  .howto{margin-top:22px;font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px}
+
+  section{padding-top:44px}
+  .sec-head{display:flex;align-items:baseline;gap:12px;margin-bottom:6px}
+  .sec-kicker{font-family:var(--mono);font-size:12px;color:var(--faint)}
+  h2{font-family:var(--display);font-weight:700;font-size:clamp(22px,4vw,30px);letter-spacing:-.015em;margin:0}
+  .sec-sub{color:var(--muted);margin:6px 0 24px;font-size:15.5px}
+
+  .setup{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+  .setup li{display:flex;gap:12px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .setup .txt{flex:1}
+  .setup .txt b{font-family:var(--display);font-weight:600}
+  .setup .txt p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+
+  .ck{appearance:none;-webkit-appearance:none;flex:0 0 auto;width:22px;height:22px;border:2px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer;position:relative;margin-top:1px;transition:.15s}
+  .ck:hover{border-color:var(--accent)}
+  .ck:checked{background:var(--accent);border-color:var(--accent)}
+  .ck:checked::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(42deg)}
+  .ck:focus-visible{outline:3px solid rgba(234,75,113,.35);outline-offset:2px}
+
+  .wire{position:relative;margin:0;padding:0;list-style:none}
+  .wire::before{content:"";position:absolute;left:15px;top:14px;bottom:26px;width:2px;background:var(--wire)}
+  .node{position:relative;padding:0 0 20px 52px}
+  .node .bead{position:absolute;left:5px;top:2px;width:22px;height:22px;border-radius:50%;background:var(--panel);border:2px solid var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:11px;font-weight:600;z-index:1;transition:.2s}
+  .node.done .bead{background:var(--accent);color:#fff}
+  .node.done .card{opacity:.62}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:16px 18px;transition:transform .18s ease,box-shadow .18s ease}
+  .card:hover{transform:translateY(-2px);box-shadow:0 8px 24px -14px rgba(21,23,28,.28)}
+  .card .top{display:flex;gap:12px;align-items:flex-start}
+  .card h3{font-family:var(--display);font-weight:600;font-size:16.5px;margin:0;flex:1;line-height:1.3}
+  .card p{margin:10px 0 0;font-size:14.5px;color:#33383f}
+  .card p:first-of-type{margin-top:8px}
+  .card ul{margin:8px 0 0;padding-left:20px;font-size:14.5px;color:#33383f}
+  .card ul li{margin:3px 0}
+  .nodetag{font-family:var(--mono);font-size:11px;color:var(--muted);background:#F1F3F6;border:1px solid var(--line);border-radius:6px;padding:2px 7px;white-space:nowrap}
+
+  .code{position:relative;margin:12px 0 2px;background:var(--code-bg);border-radius:10px;overflow:hidden}
+  .code pre{margin:0;padding:14px 44px 14px 15px;overflow-x:auto;color:var(--code-ink);font-family:var(--mono);font-size:13px;line-height:1.55}
+  .code .cm{color:#7f8794}
+  .code .st{color:var(--code-accent)}
+  .copy{position:absolute;top:8px;right:8px;background:#2a2d34;color:#cfd4dc;border:1px solid #3a3e46;border-radius:7px;font-family:var(--mono);font-size:11px;padding:5px 9px;cursor:pointer;transition:.15s}
+  .copy:hover{background:#353942;color:#fff}
+  .copy.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+  .inline{font-family:var(--mono);font-size:12.5px;background:#F1F3F6;border:1px solid var(--line);border-radius:5px;padding:1px 6px}
+
+  .check{margin-top:12px;background:var(--ok-bg);border:1px solid #BFE6D5;border-radius:10px;padding:11px 14px;font-size:14px;color:#0b6b4b}
+  .check b{color:#095e42}
+  .warn{margin-top:12px;background:#FDF3E7;border:1px solid #F2D9B8;border-radius:10px;padding:11px 14px;font-size:14px;color:#8a5a17}
+  .warn b{color:#7a4d0d}
+
+  .bonus{margin-top:6px;border:1px dashed var(--accent);border-radius:var(--radius);padding:4px 18px 8px;background:linear-gradient(180deg,rgba(234,75,113,.04),transparent)}
+  .bonus .tagline{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);margin:14px 0 2px}
+
+  .ref{display:grid;gap:12px}
+  .refcard{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .refcard b{font-family:var(--display);font-weight:600;font-size:14.5px}
+  .refcard ol{margin:8px 0 0;padding-left:20px;font-size:14px;color:var(--muted)}
+  .refcard p{margin:8px 0 0;font-size:14px;color:var(--muted)}
+
+  .act{display:inline-flex;align-items:center;gap:5px;margin-top:11px;font-family:var(--display);font-weight:600;font-size:13.5px;color:#fff;background:var(--accent);border-radius:9px;padding:8px 13px;text-decoration:none;transition:.15s}
+  .act:hover{background:var(--accent-ink)}
+
+  .dlgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .dl{display:flex;align-items:center;gap:13px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .dl:hover{transform:translateY(-2px);box-shadow:0 8px 24px -14px rgba(21,23,28,.28);border-color:var(--accent)}
+  .dl .ic{flex:0 0 auto;width:40px;height:40px;border-radius:10px;background:#F1F3F6;display:flex;align-items:center;justify-content:center;color:var(--accent-ink)}
+  .dl .ic svg{width:20px;height:20px}
+  .dl .t{flex:1;min-width:0}
+  .dl .t b{font-family:var(--display);font-weight:600;font-size:14.5px;display:block}
+  .dl .t span{font-family:var(--mono);font-size:11.5px;color:var(--faint)}
+  .dl .arr{color:var(--faint);font-size:18px}
+  @media (max-width:560px){ .dlgrid{grid-template-columns:1fr} }
+
+  footer{max-width:860px;margin:0 auto;padding:28px 20px 0;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+
+  @media (max-width:560px){
+    .bar-inner{padding:10px 16px}
+    .mark small{display:none}
+    main{padding:0 16px 72px}
+    .node{padding-left:46px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .reveal{opacity:0;transform:translateY(10px);animation:rise .5s ease forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="bar">
+  <div class="bar-inner">
+    <span class="mark"><span class="dot"></span>n8n Lab Guide <small>· Automation Basics Workshop</small></span>
+    <span class="prog"><span id="pcount">0 / 0</span><span class="prog-track"><span class="prog-fill" id="pfill"></span></span></span>
+  </div>
+</header>
+
+<main>
+  <div class="hero reveal">
+    <p class="eyebrow">Hands-on · self-paced</p>
+    <h1>Build two <em>AI-powered</em> automations, step by step.</h1>
+    <p class="lede">Follow along at your own pace while the facilitator circulates. You'll build a daily Hacker News digest that summarizes articles with AI and sends them to Telegram, then a full financial tracker that reads your receipts with OCR and warns you when a budget category goes over.</p>
+    <div class="chips">
+      <span class="chip"><b>~65 min</b> hands-on</span>
+      <span class="chip">Level <b>Beginner</b></span>
+      <span class="chip">Tools <b>n8n · Telegram · Sheets · Gemini · Mistral</b></span>
+    </div>
+    <p class="howto">Tick each numbered bead as you finish a step — progress is saved on this device. Every snippet has a <b>Copy</b> button. If you fall behind, the finished workflows are downloadable at the bottom — import and catch up.</p>
+  </div>
+
+  <!-- SETUP -->
+  <section id="setup">
+    <div class="sec-head"><span class="sec-kicker">00</span><h2>Before you start</h2></div>
+    <p class="sec-sub">Five quick things. If you did them before the session, just tick them off.</p>
+    <ul class="setup">
+      <li>
+        <input type="checkbox" class="ck track" />
+        <span class="txt"><b>Log in to n8n</b><p>Open your n8n Cloud trial (n8n.io) or your internal instance. You should see an empty workflow canvas.</p></span>
+      </li>
+      <li>
+        <input type="checkbox" class="ck track" />
+        <span class="txt"><b>Create a Telegram bot</b><p>In Telegram, message <span class="inline">@BotFather</span> → send <span class="inline">/newbot</span> → copy the <b>bot token</b>. Then send your new bot any message once (so it can reply to you). Finding your chat ID is in the reference at the bottom.</p></span>
+      </li>
+      <li>
+        <input type="checkbox" class="ck track" />
+        <span class="txt"><b>Copy the budget sheet into your Drive</b><p>Lab 2 uses Google's Monthly-budget template (tabs: Summary · Expenses · Income). Click below to drop your own copy into your Google account.</p>
+          <a class="act" href="https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/copy" target="_blank" rel="noopener">Make a copy of the sheet &rarr;</a>
+        </span>
+      </li>
+      <li>
+        <input type="checkbox" class="ck track" />
+        <span class="txt"><b>Get a free Gemini API key</b><p>Go to <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → <b>Get API key</b>. Instant, no billing setup. Used for AI summarization (Lab 1) and receipt-data extraction (Lab 2).</p></span>
+      </li>
+      <li>
+        <input type="checkbox" class="ck track" />
+        <span class="txt"><b>Get a Mistral API key <span class="inline">Lab 2 bonus</span></b><p>Go to <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a> → API Keys. Used for the receipt <b>OCR</b> step. Skip this if you only plan to build the manual-entry path.</p></span>
+      </li>
+    </ul>
+  </section>
+
+  <!-- LAB 1 -->
+  <section id="lab1">
+    <div class="sec-head"><span class="sec-kicker">Lab 1</span><h2>Daily Hacker News → AI summary → Telegram</h2></div>
+    <p class="sec-sub">Fetch the top front-page stories, loop over each one, summarize the article with Gemini, and send each summary to your Telegram — formatted, with a link.</p>
+
+    <ol class="wire">
+      <li class="node"><span class="bead">1</span>
+        <div class="card">
+          <div class="top"><h3>Add a Manual Trigger</h3><span class="nodetag">Trigger</span></div>
+          <p>Click <b>Add first step → Trigger manually</b>. We'll swap in a schedule at the end — build and test with the button first.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">2</span>
+        <div class="card">
+          <div class="top"><h3>Set the input fields</h3><span class="nodetag">Set</span></div>
+          <p>Add an <b>Edit Fields (Set)</b> node. Create one field: <span class="inline">Count</span> = <span class="inline">3</span>. This parameterizes how many stories we fetch — change one value later instead of digging through nodes.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">3</span>
+        <div class="card">
+          <div class="top"><h3>Fetch the front page</h3><span class="nodetag">Hacker News</span></div>
+          <p>Add the <b>Hacker News</b> node — n8n has a native one, no URL needed. Set <b>Resource</b> = <span class="inline">All</span>, <b>Limit</b> = <span class="inline">{{ $json.Count }}</span> (an expression pulling from the Set node), and under <b>Additional Fields → Tags</b> add <span class="inline">front_page</span>. Execute it and inspect the output — this JSON is your data.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">4</span>
+        <div class="card">
+          <div class="top"><h3>Loop over the stories</h3><span class="nodetag">Loop Over Items</span></div>
+          <p>Add a <b>Loop Over Items</b> (Split in Batches) node. It has <b>two outputs</b>: the top one fires when the loop is <i>done</i>, the bottom one runs <i>each item</i>. Connect the <b>loop</b> output to the next step — and at the end we'll wire the last node back into this one to process the next story.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">5</span>
+        <div class="card">
+          <div class="top"><h3>Pick out the url + title</h3><span class="nodetag">Set</span></div>
+          <p>Add an <b>Edit Fields (Set)</b> node with two fields:</p>
+          <div class="code"><button class="copy">Copy</button><pre>url   = {{ $json._highlightResult.url.value }}
+title = {{ $json._highlightResult.title.value }}</pre></div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">6</span>
+        <div class="card">
+          <div class="top"><h3>Fetch the article itself</h3><span class="nodetag">HTTP Request</span></div>
+          <p>Add an <b>HTTP Request</b> node with <b>URL</b> = <span class="inline">{{ $json.url }}</span> — it downloads the actual article page for the AI to read.</p>
+          <p>In the node settings, turn on <b>Retry on Fail</b> and <b>Always Output Data</b> — real websites time out and block bots, and we don't want one grumpy site to kill the whole run.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">7</span>
+        <div class="card">
+          <div class="top"><h3>Summarize with AI</h3><span class="nodetag">LLM Chain + Gemini</span></div>
+          <p>Add a <b>Basic LLM Chain</b> node. Attach a <b>Google Gemini Chat Model</b> to it (create a credential with your AI Studio key) and set the prompt to:</p>
+          <div class="code"><button class="copy">Copy</button><pre>Extract a human readable content and summarise it in 1-3 concise sentence.
+
+Here's the context :
+
+{{ $json.data }}</pre></div>
+          <p>Enable <b>Require Specific Output Format</b> and attach a <b>Structured Output Parser</b> with this schema — it forces the model to return clean JSON we can rely on downstream:</p>
+          <div class="code"><button class="copy">Copy</button><pre>{
+  "type": "object",
+  "properties": {
+    "title": { "type": "string" },
+    "url":   { "type": "string" },
+    "text":  { "type": "string" }
+  }
+}</pre></div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">8</span>
+        <div class="card">
+          <div class="top"><h3>Send to Telegram — and close the loop</h3><span class="nodetag">Telegram</span></div>
+          <p>Add a <b>Telegram → Send Message</b> node. Create a credential with your bot token, set your <b>Chat ID</b>, switch <b>Parse Mode</b> to <span class="inline">HTML</span>, and use this text:</p>
+          <div class="code"><button class="copy">Copy</button><pre>&lt;b&gt;{{ $json.output.title }}&lt;/b&gt;
+
+{{ $json.output.text }}
+
+&lt;a href="{{ $json.output.url }}"&gt;Read Article&lt;/a&gt;</pre></div>
+          <p>Finally, connect the Telegram node's output <b>back into Loop Over Items</b> — that's what advances the loop to the next story. Hit <b>Execute Workflow</b>: three summaries should land on your phone, one by one.</p>
+          <div class="check"><b>Checkpoint:</b> You just built fetch → loop → enrich → AI-summarize → notify. The Structured Output Parser is the trick that makes AI output safe to wire into normal nodes.</div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">9</span>
+        <div class="card">
+          <div class="top"><h3>Make it daily (optional)</h3><span class="nodetag">Schedule</span></div>
+          <p>Add a <b>Schedule Trigger</b> set to <b>every day at 08:00</b> and connect it to the Set node (it can live alongside the Manual Trigger). Flip the workflow <b>Active</b> — your digest now delivers itself every morning.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- LAB 2 -->
+  <section id="lab2">
+    <div class="sec-head"><span class="sec-kicker">Lab 2</span><h2>Financial tracker + budget alerts</h2></div>
+    <p class="sec-sub">A form logs expenses and income into Google's Monthly-budget sheet, and Telegram warns you the moment any category overspends. Part A is the full manual-entry path — build it end to end. Part B adds receipt OCR so a photo replaces typing.</p>
+
+    <ol class="wire">
+      <li class="node"><span class="bead">1</span>
+        <div class="card">
+          <div class="top"><h3>Create the Financial Tracker form</h3><span class="nodetag">Form Trigger</span></div>
+          <p>Add an <b>n8n Form Trigger</b>, title it <b>Financial Tracker</b>, and add six fields:</p>
+          <ul>
+            <li><b>Type</b> — dropdown: Expense, Income (required, default Expense)</li>
+            <li><b>Category</b> — dropdown: Food &amp; Drink, Transport, Bills, Health, Family, Travel, Sports, Shopping, Savings, Paycheck, Bonus, Interest (required)</li>
+            <li><b>Receipt</b> — file upload</li>
+            <li><b>Amount</b> — number</li>
+            <li><b>Description</b> — text</li>
+            <li><b>Date</b> — date</li>
+          </ul>
+        </div>
+      </li>
+      <li class="node"><span class="bead">2</span>
+        <div class="card">
+          <div class="top"><h3>Branch: was a receipt uploaded?</h3><span class="nodetag">IF</span></div>
+          <p>Add an <b>IF</b> node: <span class="inline">{{ $json.Receipt }}</span> → <b>array → is not empty</b>. The <b>true</b> branch goes to the OCR path (Part B). For now, follow the <b>false</b> branch — manual entry.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">3</span>
+        <div class="card">
+          <div class="top"><h3>Shape the fields (manual path)</h3><span class="nodetag">Set</span></div>
+          <p>On the <b>false</b> branch, add an <b>Edit Fields (Set)</b> node with five fields — note the <span class="inline">$('...')</span> syntax, which pulls values from a <b>specific earlier node</b> by name instead of just the previous one:</p>
+          <div class="code"><button class="copy">Copy</button><pre>Type        = {{ $('On form submission').item.json.Type }}
+Date        = {{ $json.Date }}
+Amount      = {{ $json.Amount }}          <span class="cm">(type: number)</span>
+Description = {{ $json.Description }}
+Category    = {{ $('On form submission').item.json.Category }}</pre></div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">4</span>
+        <div class="card">
+          <div class="top"><h3>Branch: Expense or Income?</h3><span class="nodetag">IF</span></div>
+          <p>Add another <b>IF</b> node: <span class="inline">{{ $json.Type }}</span> <b>equals</b> <span class="inline">Expense</span>. True → Expenses sheet, false → Income sheet. Two IFs so far — one routes by <i>input method</i>, this one by <i>data type</i>.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">5</span>
+        <div class="card">
+          <div class="top"><h3>Append to the Expenses tab</h3><span class="nodetag">Google Sheets</span></div>
+          <p>On the <b>true</b> branch, add <b>Google Sheets → Append Row</b>. Connect your Google account, pick <b>your copy</b> of the Monthly budget sheet, tab <b>Expenses</b>, and map:</p>
+          <div class="code"><button class="copy">Copy</button><pre>Date        = {{ $json.Date ? $json.Date : $now }}
+Amount      = {{ $json.Amount }}
+Description = {{ $json.Description }}
+Category    = {{ $json.Category }}</pre></div>
+          <div class="warn"><b>Gotcha:</b> under <b>Options → Data Location on Sheet</b>, set <b>Header Row</b> = <span class="inline">4</span>. Google's budget template starts its table on row 4 — without this, n8n can't find the columns.</div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">6</span>
+        <div class="card">
+          <div class="top"><h3>Append to the Income tab</h3><span class="nodetag">Google Sheets</span></div>
+          <p>On the <b>false</b> branch, add a second <b>Append Row</b> node — same sheet, tab <b>Income</b>, same four mappings, same <b>Header Row = 4</b>.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">7</span>
+        <div class="card">
+          <div class="top"><h3>Read the budget summary</h3><span class="nodetag">Google Sheets</span></div>
+          <p>After the <b>Expenses</b> append, add <b>Google Sheets → Get Row(s)</b> on the <b>Summary</b> tab. Under <b>Options → Data Location on Sheet</b>, specify range <span class="inline">B25:F41</span> — that's the template's planned-vs-actual table per category, where the sheet itself has already done the math.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">8</span>
+        <div class="card">
+          <div class="top"><h3>Filter: which categories are over?</h3><span class="nodetag">IF</span></div>
+          <p>Add an <b>IF</b> node: <span class="inline">{{ $json['Diff.'] }}</span> <b>&lt; 0</b> (number, loose validation). A negative difference means that category overspent.</p>
+          <p>Note the <b>bracket syntax</b> — the column is named <span class="inline">Diff.</span> with a dot, so <span class="inline">$json.Diff.</span> would break. Brackets handle awkward field names.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">9</span>
+        <div class="card">
+          <div class="top"><h3>Combine them into one item</h3><span class="nodetag">Aggregate</span></div>
+          <p>Add an <b>Aggregate</b> node → <b>All Item Data</b>. The IF passes each over-budget category as a separate item; this rolls them into a single <span class="inline">data</span> array so we send <b>one</b> Telegram message, not five.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">10</span>
+        <div class="card">
+          <div class="top"><h3>Send the over-budget alert</h3><span class="nodetag">Telegram</span></div>
+          <p>Add <b>Telegram → Send Message</b>, Parse Mode <span class="inline">HTML</span>, with this text — an expression can run real JavaScript, here mapping over every over-budget category:</p>
+          <div class="code"><button class="copy">Copy</button><pre>🚨 &lt;b&gt;OVER BUDGET SUMMARY&lt;/b&gt; 🚨
+
+{{ $json.data.map(item =&gt;
+  "⚠️ &lt;b&gt;" + item.col_1 + "&lt;/b&gt;\n" +
+  "• Planned: " + item.Planned.toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + "\n" +
+  "• Actual: " + item.Actual.toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + "\n" +
+  "• Over by: " + Math.abs(item["Diff."]).toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + "\n"
+).join('\n') }}</pre></div>
+          <p>Open the form URL, submit an expense big enough to blow a category's budget, and watch the alert arrive.</p>
+          <div class="check"><b>Checkpoint:</b> intake → route → store → read back → decide → notify. Notice the sheet does the budget math and n8n does the plumbing — use each tool for what it's best at.</div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="bonus">
+      <p class="tagline">Part B · Receipt OCR — snap a photo instead of typing</p>
+      <ol class="wire">
+        <li class="node"><span class="bead">11</span>
+          <div class="card">
+            <div class="top"><h3>Upload the receipt to Mistral</h3><span class="nodetag">HTTP Request</span></div>
+            <p>Back on the receipt-exists <b>true</b> branch: add an <b>HTTP Request</b> — <b>POST</b> <span class="inline">https://api.mistral.ai/v1/files</span>, auth = <b>Bearer</b> (your Mistral key), body type <b>multipart/form-data</b> with <span class="inline">purpose</span> = <span class="inline">ocr</span> and a <b>binary</b> parameter <span class="inline">file</span> from input field <span class="inline">Receipt</span>.</p>
+          </div>
+        </li>
+        <li class="node"><span class="bead">12</span>
+          <div class="card">
+            <div class="top"><h3>Get a signed URL for the file</h3><span class="nodetag">HTTP Request</span></div>
+            <p><b>GET</b> <span class="inline">https://api.mistral.ai/v1/files/{{ $json.id }}/url</span> with query param <span class="inline">expiry</span> = <span class="inline">24</span>. Mistral's OCR endpoint reads the document from a URL, so we ask for a temporary one.</p>
+          </div>
+        </li>
+        <li class="node"><span class="bead">13</span>
+          <div class="card">
+            <div class="top"><h3>Run the OCR</h3><span class="nodetag">HTTP Request</span></div>
+            <p><b>POST</b> <span class="inline">https://api.mistral.ai/v1/ocr</span> with JSON body:</p>
+            <div class="code"><button class="copy">Copy</button><pre>{
+  "model": "mistral-ocr-latest",
+  "document": {
+    "type": "document_url",
+    "document_url": "{{ $json.url }}"
+  },
+  "table_format": "html",
+  "include_image_base64": true
+}</pre></div>
+            <p>The response contains the receipt's full text as markdown in <span class="inline">pages[0].markdown</span>.</p>
+          </div>
+        </li>
+        <li class="node"><span class="bead">14</span>
+          <div class="card">
+            <div class="top"><h3>Extract the structured data</h3><span class="nodetag">Information Extractor + Gemini</span></div>
+            <p>Add an <b>Information Extractor</b> node with <b>Text</b> = <span class="inline">{{ $json.pages[0].markdown }}</span>, attach your <b>Gemini</b> model, and define the schema:</p>
+            <div class="code"><button class="copy">Copy</button><pre>{
+  "type": "object",
+  "properties": {
+    "amount":      { "type": "decimal", "description": "Total amount of the receipt" },
+    "description": { "type": "string",  "description": "The name of the vendor" },
+    "date":        { "type": "date",    "description": "The date of the receipt" }
+  }
+}</pre></div>
+            <p>OCR turned the image into text; this turns the text into fields. Two AI steps, two different jobs.</p>
+          </div>
+        </li>
+        <li class="node"><span class="bead">15</span>
+          <div class="card">
+            <div class="top"><h3>Merge and rejoin the main flow</h3><span class="nodetag">Set</span></div>
+            <p>Add an <b>Edit Fields (Set)</b> node that combines what the <i>form</i> knows with what the <i>receipt</i> revealed, then connect it into the <b>Expense-or-Income IF</b> from step 4 — everything downstream is unchanged:</p>
+            <div class="code"><button class="copy">Copy</button><pre>Type        = {{ $('On form submission').item.json.Type }}
+Date        = {{ $('On form submission').item.json.Date ? $('On form submission').item.json.Date : $json.output.date }}
+Amount      = {{ $json.output.amount }}          <span class="cm">(type: number)</span>
+Description = {{ $json.output.description }}
+Category    = {{ $('On form submission').item.json.Category }}</pre></div>
+            <div class="check"><b>Checkpoint:</b> the OCR path is a plug-in replacement for typing — the branches converge and the budget logic never knew the difference. That's what clean data flow buys you.</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- REFERENCE -->
+  <section id="ref">
+    <div class="sec-head"><span class="sec-kicker">Ref</span><h2>Copy-paste reference</h2></div>
+    <p class="sec-sub">The fiddly bits, all in one place.</p>
+    <div class="ref">
+      <div class="refcard">
+        <b>Get your Telegram chat ID</b>
+        <ol>
+          <li>Message your bot once (any text).</li>
+          <li>Open this in a browser (paste your token):</li>
+        </ol>
+        <div class="code"><button class="copy">Copy</button><pre>https://api.telegram.org/bot&lt;YOUR_BOT_TOKEN&gt;/getUpdates</pre></div>
+        <ol start="3"><li>Find <span class="inline">"chat":{"id": ...}</span> — that number is your chat ID.</li></ol>
+      </div>
+      <div class="refcard">
+        <b>API keys</b>
+        <p><b>Gemini</b> — <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → Get API key (credential type: Google Gemini/PaLM).<br>
+        <b>Mistral</b> — <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a> → API Keys (used as a Bearer Auth credential in the HTTP Request nodes).</p>
+      </div>
+      <div class="refcard">
+        <b>Budget sheet quirks</b>
+        <p>Tabs: <b>Summary</b> (planned vs actual, the <span class="inline">Diff.</span> column), <b>Expenses</b> and <b>Income</b> (tables start at <b>row 4</b> — set Header Row = 4 in both Append nodes). Summary read range: <span class="inline">B25:F41</span>.</p>
+      </div>
+      <div class="refcard">
+        <b>Fell behind? Import the finished workflow</b>
+        <p>Download the JSON below, then in n8n: <b>&#8942;</b> menu (top-right of the canvas) → <b>Import from File</b>. You'll only need to reconnect the credentials and re-pick your sheet.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- DOWNLOADS -->
+  <section id="downloads">
+    <div class="sec-head"><span class="sec-kicker">End</span><h2>Download the finished workflows</h2></div>
+    <p class="sec-sub">Grab the completed versions and compare them with what you built — or import one to catch up.</p>
+    <div class="dlgrid">
+      <a class="dl" href="Daily_Hacker_News.json" download>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        <span class="t"><b>Lab 1 — Daily Hacker News</b><span>Daily_Hacker_News.json</span></span>
+        <span class="arr">&#8595;</span>
+      </a>
+      <a class="dl" href="Budget.json" download>
+        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg></span>
+        <span class="t"><b>Lab 2 — Budget tracker</b><span>Budget.json</span></span>
+        <span class="arr">&#8595;</span>
+      </a>
+    </div>
+  </section>
+
+  <footer>
+    <p>n8n Automation Basics · internal workshop lab guide. Build one real automation from your own work before next week and share it.</p>
+  </footer>
+</main>
+
+<script>
+  // Copy buttons
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var pre = btn.parentElement.querySelector('pre');
+      var text = pre.innerText;
+      navigator.clipboard.writeText(text).then(function(){
+        var old = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('ok');
+        setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1400);
+      }).catch(function(){ btn.textContent = 'Copy failed'; });
+    });
+  });
+
+  // Give every lab step a clickable "bead" that marks it done
+  document.querySelectorAll('#lab1 .node, #lab2 .node').forEach(function(node){
+    var bead = node.querySelector('.bead');
+    var cb = document.createElement('input');
+    cb.type = 'checkbox'; cb.className = 'track'; cb.style.display = 'none';
+    node.appendChild(cb);
+    bead.style.cursor = 'pointer';
+    bead.title = 'Mark step done';
+    bead.addEventListener('click', function(){ cb.checked = !cb.checked; update(); });
+  });
+
+  // Single source of truth for all trackable checkboxes (setup + steps), in DOM order
+  var boxes = Array.prototype.slice.call(document.querySelectorAll('.track'));
+  var KEY = 'n8n-lab-progress-v2';
+  var store = {
+    get: function(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; } },
+    set: function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
+  };
+
+  function update(){
+    var done = [];
+    boxes.forEach(function(b, i){
+      var node = b.closest('.node');
+      if (b.checked){ done.push(i); if (node) node.classList.add('done'); }
+      else if (node){ node.classList.remove('done'); }
+    });
+    store.set(done);
+    var pct = boxes.length ? Math.round(done.length / boxes.length * 100) : 0;
+    document.getElementById('pcount').textContent = done.length + ' / ' + boxes.length;
+    document.getElementById('pfill').style.width = pct + '%';
+  }
+
+  // Restore saved progress, then wire change handlers once
+  var saved = store.get();
+  boxes.forEach(function(b, i){
+    if (saved.indexOf(i) !== -1) b.checked = true;
+    b.addEventListener('change', update);
+  });
+  update();
+</script>
+</body>
+</html>

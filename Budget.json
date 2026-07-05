@@ -1,0 +1,950 @@
+{
+  "name": "Budget",
+  "nodes": [
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A",
+          "mode": "list",
+          "cachedResultName": "Monthly budget (Demo)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Summary",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit#gid=0"
+        },
+        "options": {
+          "dataLocationOnSheet": {
+            "values": {
+              "rangeDefinition": "specifyRangeA1",
+              "range": "B25:F41"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1552,
+        240
+      ],
+      "id": "1fd1ee4c-b1f2-40e0-a165-0cd13cd74102",
+      "name": "Get row(s) in sheet",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IK5ioOnqP64wf7CI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "171a5ce4-18ef-4e8a-9433-3e41d349b255",
+              "leftValue": "={{ $json['Diff.'] }}",
+              "rightValue": 0,
+              "operator": {
+                "type": "number",
+                "operation": "lt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "looseTypeValidation": true,
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1776,
+        240
+      ],
+      "id": "59895523-f9f0-4bc3-be66-e35dc98196e0",
+      "name": "If over budget"
+    },
+    {
+      "parameters": {
+        "chatId": "YOUR_CHAT_ID",
+        "text": "=🚨 <b>OVER BUDGET SUMMARY</b> 🚨\n\n{{ $json.data.map(item => \n  \"⚠️ <b>\" + item.col_1 + \"</b>\\n\" +\n  \"• Planned: \" + item.Planned.toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + \"\\n\" +\n  \"• Actual: \" + item.Actual.toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + \"\\n\" +\n  \"• Over by: \" + Math.abs(item[\"Diff.\"]).toLocaleString('en-US', { style: 'currency', currency: 'MYR' }) + \"\\n\"\n).join('\\n') }}",
+        "additionalFields": {
+          "appendAttribution": false,
+          "parse_mode": "HTML"
+        }
+      },
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        2224,
+        240
+      ],
+      "id": "3ebc64db-2379-4c04-a30c-71db8f8b3547",
+      "name": "Send a text message",
+      "webhookId": "06df363f-01eb-4c1e-81c7-a586f163bb6b",
+      "credentials": {
+        "telegramApi": {
+          "id": "lSAZ76ejPWKTho1w",
+          "name": "Telegram account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "aggregate": "aggregateAllItemData",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.aggregate",
+      "typeVersion": 1,
+      "position": [
+        2000,
+        240
+      ],
+      "id": "577433f5-8d78-41e1-a45b-7061bde11666",
+      "name": "Aggregate"
+    },
+    {
+      "parameters": {
+        "content": "## Step 4\n\nAdjust the form fields based on the Google Sheet"
+      },
+      "id": "4e3d7105-05d5-4c80-bda2-9252e244c05c",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -592,
+        576
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Step 1\n\nSet the Mistral AI Credentials for receipt OCR"
+      },
+      "id": "a7b1edd8-1ed2-433a-a5b9-6b8ed887d15a",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        -144,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Step 2\n\nSet the Google Gemini Credentials as part of the information extraction"
+      },
+      "id": "cb5b850c-e2bf-4a1d-a920-410e57d8415d",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        528,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "content": "## Step 3\n\nMake a copy of the [google sheet](https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit?usp=sharing) and set the Google Sheets Credentials for data insert",
+        "width": 288
+      },
+      "id": "10ae68d6-0c54-4d36-98ec-15696320b6b8",
+      "name": "Sticky Note6",
+      "type": "n8n-nodes-base.stickyNote",
+      "position": [
+        1328,
+        -32
+      ],
+      "typeVersion": 1
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A",
+          "mode": "list",
+          "cachedResultName": "Monthly budget (Demo)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 1732160294,
+          "mode": "list",
+          "cachedResultName": "Expenses",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit#gid=1732160294"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date ? $json.Date : $now }}",
+            "Amount": "={{ $json.Amount }}",
+            "Description": "={{ $json.Description }}",
+            "Category": "={{ $json.Category }}"
+          },
+          "matchingColumns": [
+            "Change or add categories by updating the Expenses tables in the Summary sheet."
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "locationDefine": {
+            "values": {
+              "headerRow": 4
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        240
+      ],
+      "id": "f605f896-16c3-4b88-a0ef-2423b5b01bef",
+      "name": "Append row in sheet (Expenses)1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IK5ioOnqP64wf7CI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "value": "1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A",
+          "mode": "list",
+          "cachedResultName": "Monthly budget (Demo)",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": 302057673,
+          "mode": "list",
+          "cachedResultName": "Income",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/edit#gid=302057673"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "Date": "={{ $json.Date ? $json.Date : $now }}",
+            "Amount": "={{ $json.Amount }}",
+            "Description": "={{ $json.Description }}",
+            "Category": "={{ $json.Category }}"
+          },
+          "matchingColumns": [
+            "Change or add categories by updating the Expenses and Income tables in the Summary sheet."
+          ],
+          "schema": [
+            {
+              "id": "Date",
+              "displayName": "Date",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Amount",
+              "displayName": "Amount",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Description",
+              "displayName": "Description",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            },
+            {
+              "id": "Category",
+              "displayName": "Category",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "canBeUsedToMatch": true,
+              "removed": false
+            }
+          ],
+          "attemptToConvertTypes": false,
+          "convertFieldsToString": false
+        },
+        "options": {
+          "locationDefine": {
+            "values": {
+              "headerRow": 4
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        1328,
+        432
+      ],
+      "id": "cb6e5dae-137e-4e5c-bf33-71f56649de2f",
+      "name": "Append row in sheet (Income)1",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "IK5ioOnqP64wf7CI",
+          "name": "Google Sheets account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "5b76cce7-b691-4606-8e3d-3a3dff1a093e",
+              "leftValue": "={{ $json.Receipt }}",
+              "rightValue": "",
+              "operator": {
+                "type": "array",
+                "operation": "notEmpty",
+                "singleValue": true
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -368,
+        336
+      ],
+      "id": "ad5a88db-f060-4811-87ed-361e75f536e0",
+      "name": "If receipt exists1"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "b6b8284b-3185-412b-84c5-e086468d506f",
+              "leftValue": "={{ $json.Type }}",
+              "rightValue": "Expense",
+              "operator": {
+                "type": "string",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        1104,
+        336
+      ],
+      "id": "f38e2a82-5f73-411d-b55e-e24e8e5f6134",
+      "name": "If type is Expenses1"
+    },
+    {
+      "parameters": {
+        "formTitle": "Financial Tracker",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "Type",
+              "fieldType": "dropdown",
+              "defaultValue": "Expense",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Expense"
+                  },
+                  {
+                    "option": "Income"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Category",
+              "fieldType": "dropdown",
+              "fieldOptions": {
+                "values": [
+                  {
+                    "option": "Food & Drink"
+                  },
+                  {
+                    "option": "Transport"
+                  },
+                  {
+                    "option": "Bills"
+                  },
+                  {
+                    "option": "Health"
+                  },
+                  {
+                    "option": "Family"
+                  },
+                  {
+                    "option": "Travel"
+                  },
+                  {
+                    "option": "Sports"
+                  },
+                  {
+                    "option": "Shopping"
+                  },
+                  {
+                    "option": "Savings"
+                  },
+                  {
+                    "option": "Paycheck"
+                  },
+                  {
+                    "option": "Bonus"
+                  },
+                  {
+                    "option": "Interest"
+                  }
+                ]
+              },
+              "requiredField": true
+            },
+            {
+              "fieldLabel": "Receipt",
+              "fieldType": "file"
+            },
+            {
+              "fieldLabel": "Amount",
+              "fieldType": "number"
+            },
+            {
+              "fieldLabel": "Description"
+            },
+            {
+              "fieldLabel": "Date",
+              "fieldType": "date"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -592,
+        336
+      ],
+      "id": "5e3278c9-040a-4dac-95cb-004e4fdcabfd",
+      "name": "On form submission1",
+      "webhookId": "bd09fb87-fa48-4d58-a818-3848251834eb"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/files",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "contentType": "multipart-form-data",
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "purpose",
+              "value": "ocr"
+            },
+            {
+              "parameterType": "formBinaryData",
+              "name": "file",
+              "inputDataFieldName": "Receipt"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        -144,
+        208
+      ],
+      "id": "0ee53224-7c75-4083-8f09-42847104adb6",
+      "name": "HTTP Request - OCR1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "vXlg6aOlfRlSJ8IL",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "url": "=https://api.mistral.ai/v1/files/{{ $json.id }}/url",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "expiry",
+              "value": "24"
+            }
+          ]
+        },
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Accept",
+              "value": "application/json"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        80,
+        208
+      ],
+      "id": "0b9d83ec-be50-4fe3-aa6a-4ce7bd825f7a",
+      "name": "HTTP Request - URL1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "vXlg6aOlfRlSJ8IL",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.mistral.ai/v1/ocr",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpBearerAuth",
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={\n  \"model\": \"mistral-ocr-latest\",\n  \"document\": {\n    \"type\": \"document_url\",\n    \"document_url\": \"{{ $json.url }}\"\n  },\n  \"table_format\": \"html\",\n  \"include_image_base64\": true\n}",
+        "options": {
+          "response": {
+            "response": {
+              "responseFormat": "json"
+            }
+          }
+        }
+      },
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.4,
+      "position": [
+        304,
+        208
+      ],
+      "id": "94415520-a51f-4b96-b8ad-1424d9c1caa6",
+      "name": "HTTP Request - Extraction1",
+      "credentials": {
+        "httpBearerAuth": {
+          "id": "vXlg6aOlfRlSJ8IL",
+          "name": "Bearer Auth account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "text": "={{ $json.pages[0].markdown }}",
+        "schemaType": "manual",
+        "inputSchema": "{\n\t\"type\": \"object\",\n\t\"properties\": {\n\t\t\"amount\": {\n\t\t\t\"type\": \"decimal\",\n            \"description\": \"Total amount of the receipt\"\n\t\t},\n\t\t\"description\": {\n\t\t\t\"type\": \"string\",\n            \"description\": \"The name of the vendor\"\n\t\t},\n        \"date\": {\n            \"type\": \"date\",\n            \"description\": \"The date of the receipt\"\n        }\n\t}\n}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.informationExtractor",
+      "typeVersion": 1.2,
+      "position": [
+        528,
+        208
+      ],
+      "id": "5465ffea-47a3-4b47-92ee-b95dfe512d5d",
+      "name": "Information Extractor1"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash-lite",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        432
+      ],
+      "id": "796b4ddf-c64a-4f49-84a0-0ab9ec718fea",
+      "name": "Google Gemini Chat Model1",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "W2Efsq6uJ0W5LyJz",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5f8b426-70c9-4492-9b5f-9d554d38b8f6",
+              "name": "Type",
+              "value": "={{ $('On form submission1').item.json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "a8ef0141-20db-496e-8bc3-e5480ea3d4e6",
+              "name": "Date",
+              "value": "={{ $('On form submission1').item.json.Date ? $('On form submission1').item.json.Date : $json.output.date  }}",
+              "type": "string"
+            },
+            {
+              "id": "64a589d0-b4e3-438a-9486-5cd3330dc70c",
+              "name": "Amount",
+              "value": "={{ $json.output.amount }}",
+              "type": "number"
+            },
+            {
+              "id": "156e0d6f-7d80-48bd-b28d-daa28749547e",
+              "name": "Description",
+              "value": "={{ $json.output.description }}",
+              "type": "string"
+            },
+            {
+              "id": "db360b19-ca5d-40bd-9cb2-24758e340742",
+              "name": "Category",
+              "value": "={{ $('On form submission1').item.json.Category }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        208
+      ],
+      "id": "04006b40-5974-460a-ad3f-bfad9550f60b",
+      "name": "Set Fields (Receipt)1"
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f5f8b426-70c9-4492-9b5f-9d554d38b8f6",
+              "name": "Type",
+              "value": "={{ $('On form submission1').item.json.Type }}",
+              "type": "string"
+            },
+            {
+              "id": "a8ef0141-20db-496e-8bc3-e5480ea3d4e6",
+              "name": "Date",
+              "value": "={{ $json.Date }}",
+              "type": "string"
+            },
+            {
+              "id": "64a589d0-b4e3-438a-9486-5cd3330dc70c",
+              "name": "Amount",
+              "value": "={{ $json.Amount }}",
+              "type": "number"
+            },
+            {
+              "id": "156e0d6f-7d80-48bd-b28d-daa28749547e",
+              "name": "Description",
+              "value": "={{ $json.Description }}",
+              "type": "string"
+            },
+            {
+              "id": "db360b19-ca5d-40bd-9cb2-24758e340742",
+              "name": "Category",
+              "value": "={{ $('On form submission1').item.json.Category }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        880,
+        464
+      ],
+      "id": "afe8e1aa-479f-48b5-af34-2a2ecd03bb66",
+      "name": "Set Fields1"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Get row(s) in sheet": {
+      "main": [
+        [
+          {
+            "node": "If over budget",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If over budget": {
+      "main": [
+        [
+          {
+            "node": "Aggregate",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Aggregate": {
+      "main": [
+        [
+          {
+            "node": "Send a text message",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Append row in sheet (Expenses)1": {
+      "main": [
+        [
+          {
+            "node": "Get row(s) in sheet",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If receipt exists1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - OCR1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Set Fields1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If type is Expenses1": {
+      "main": [
+        [
+          {
+            "node": "Append row in sheet (Expenses)1",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Append row in sheet (Income)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "On form submission1": {
+      "main": [
+        [
+          {
+            "node": "If receipt exists1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - OCR1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - URL1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - URL1": {
+      "main": [
+        [
+          {
+            "node": "HTTP Request - Extraction1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "HTTP Request - Extraction1": {
+      "main": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Information Extractor1": {
+      "main": [
+        [
+          {
+            "node": "Set Fields (Receipt)1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model1": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "Information Extractor1",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields (Receipt)1": {
+      "main": [
+        [
+          {
+            "node": "If type is Expenses1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Fields1": {
+      "main": [
+        [
+          {
+            "node": "If type is Expenses1",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate",
+    "availableInMCP": false
+  },
+  "versionId": "bbd71893-84e8-4fbc-8085-f6ebcbc4430d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "558d88703fb65b2d0e44613bc35916258b0f0bf983c5d4730c00c424b77ca36a"
+  },
+  "nodeGroups": [],
+  "id": "NEEBBCJ7PWgUv433",
+  "tags": []
+}
