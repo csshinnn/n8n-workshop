@@ -133,6 +133,16 @@
     .node{padding-left:46px}
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+  .explore{display:grid;gap:12px}
+  .xcard{display:flex;gap:14px;align-items:flex-start;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:15px 16px;text-decoration:none;color:inherit;transition:transform .18s ease,box-shadow .18s ease,border-color .18s}
+  .xcard:hover{transform:translateY(-2px);box-shadow:0 8px 24px -14px rgba(21,23,28,.28);border-color:var(--accent)}
+  .xcard .xtag{flex:0 0 auto;font-family:var(--mono);font-size:10.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--accent-ink);background:rgba(234,75,113,.08);border:1px solid var(--line);border-radius:6px;padding:4px 8px;margin-top:2px;white-space:nowrap}
+  .xcard .xbody{flex:1;min-width:0}
+  .xcard .xbody b{font-family:var(--display);font-weight:600;font-size:15px;display:block}
+  .xcard .xbody span{font-size:13.5px;color:var(--muted)}
+  .xcard .xarr{color:var(--faint);font-size:16px;margin-top:2px}
+  .xnote{margin-top:14px;font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px}
+
   .reveal{opacity:0;transform:translateY(10px);animation:rise .5s ease forwards}
   @keyframes rise{to{opacity:1;transform:none}}
 </style>
@@ -459,6 +469,19 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
         <p>Tabs: <b>Summary</b> (planned vs actual, the <span class="inline">Diff.</span> column), <b>Expenses</b> and <b>Income</b> (tables start at <b>row 4</b> — set Header Row = 4 in both Append nodes). Summary read range: <span class="inline">B25:F41</span>.</p>
       </div>
       <div class="refcard">
+        <b>Google Sheets credential — two paths</b>
+        <p><b>n8n Cloud (today's default):</b> in the Google Sheets node → Credential → Create New → just click <b>Sign in with Google</b>. No client ID needed — n8n Cloud handles the OAuth app for you.</p>
+        <p><b>Self-hosted n8n (your internal instance):</b> you need your own Google OAuth app. In the n8n credential dialog, copy the <b>OAuth Redirect URL</b>, then in <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a>:</p>
+        <ol>
+          <li>Create a project (e.g. <span class="inline">n8n-workshop</span>) and select it.</li>
+          <li>APIs &amp; Services → <b>Library</b> → enable <b>Google Sheets API</b> and <b>Google Drive API</b>.</li>
+          <li><b>OAuth consent screen</b> → User type <b>External</b> → fill app name + email → save. Under <b>Audience → Test users</b>, add your own Gmail (skipping this causes "Access denied").</li>
+          <li><b>Credentials</b> → + Create credentials → <b>OAuth client ID</b> → type <b>Web application</b> → paste the n8n Redirect URL into <b>Authorized redirect URIs</b> → Create.</li>
+          <li>Copy the <b>Client ID</b> and <b>Client Secret</b> immediately (the secret isn't shown again) into the n8n credential → <b>Sign in with Google</b> → past the "unverified app" warning → save.</li>
+        </ol>
+        <p>Note: in Testing mode the token expires after ~7 days — just reconnect the credential. The same client ID/secret works for Drive, Gmail, and Calendar nodes too.</p>
+      </div>
+      <div class="refcard">
         <b>Fell behind? Import the finished workflow</b>
         <p>Download the JSON below, then in n8n: <b>&#8942;</b> menu (top-right of the canvas) → <b>Import from File</b>. You'll only need to reconnect the credentials and re-pick your sheet.</p>
       </div>
@@ -483,8 +506,37 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
     </div>
   </section>
 
+  <!-- EXPLORE MORE -->
+  <section id="explore">
+    <div class="sec-head"><span class="sec-kicker">Next</span><h2>Explore more: the template library</h2></div>
+    <p class="sec-sub">You rarely start from a blank canvas. n8n has 5,000+ ready-made workflows you can import and adapt — here are a few that show how far the same node-and-tool pattern scales.</p>
+    <div class="explore">
+      <a class="xcard" href="https://n8n.io/workflows/2090-chat-with-a-database-using-ai/" target="_blank" rel="noopener">
+        <span class="xtag">Agentic</span>
+        <span class="xbody"><b>Chat with a database using AI</b><span>An AI agent that turns plain-English questions into SQL and answers from a live database — the same nodes you used today, plus a tool the model drives itself.</span></span>
+        <span class="xarr">&#8599;</span>
+      </a>
+      <a class="xcard" href="https://n8n.io/workflows/categories/devops/" target="_blank" rel="noopener">
+        <span class="xtag">Dev / Ops</span>
+        <span class="xbody"><b>DevOps &amp; engineering workflows</b><span>GitHub/GitLab notifications, PR and issue automation, CI/CD alerts, incident routing — the automations that live closest to our day job.</span></span>
+        <span class="xarr">&#8599;</span>
+      </a>
+      <a class="xcard" href="https://n8n.io/workflows/categories/ai/" target="_blank" rel="noopener">
+        <span class="xtag">AI agents</span>
+        <span class="xbody"><b>AI agent workflows</b><span>Classify-and-route, summarization, RAG over your own docs, multi-tool agents — where automation starts making decisions, not just moving data.</span></span>
+        <span class="xarr">&#8599;</span>
+      </a>
+      <a class="xcard" href="https://n8n.io/workflows/" target="_blank" rel="noopener">
+        <span class="xtag">Browse all</span>
+        <span class="xbody"><b>The full template library</b><span>10,000+ workflows across every category. Search for something in your own work, import the JSON, and adapt it.</span></span>
+        <span class="xarr">&#8599;</span>
+      </a>
+    </div>
+    <p class="xnote"><b>Import, adapt, ship.</b> Your challenge: find one repetitive task in your own work, search the library for something close, and make it yours.</p>
+  </section>
+
   <footer>
-    <p>n8n Automation Basics · internal workshop lab guide. </p>
+    <p>n8n Automation Basics · Internal workshop lab guide</p>
   </footer>
 </main>
 
