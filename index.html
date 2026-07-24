@@ -143,144 +143,188 @@
   .xcard .xarr{color:var(--faint);font-size:16px;margin-top:2px}
   .xnote{margin-top:14px;font-size:14px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:10px;padding:12px 15px}
 
+  .mode{display:inline-flex;align-items:center;gap:6px;font-family:var(--mono);font-size:11px;letter-spacing:.07em;text-transform:uppercase;border-radius:7px;padding:4px 10px;margin-bottom:10px}
+  .mode.watch{color:#8a5a17;background:#FDF3E7;border:1px solid #F2D9B8}
+  .mode.build{color:#095e42;background:var(--ok-bg);border:1px solid #BFE6D5}
+  .mode.try{color:var(--accent-ink);background:rgba(234,75,113,.08);border:1px solid #F2C9D5}
+  .modeline{font-size:14px;color:var(--muted);margin:0 0 18px}
+
+  /* ---- side navigation ---- */
+  .sidenav{position:fixed;top:96px;left:max(16px,calc(50% - 620px));width:186px;z-index:40;display:none}
+  .sidenav .navtitle{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);padding:0 10px 8px}
+  .sidenav a{display:flex;align-items:center;gap:9px;padding:7px 10px;border-radius:9px;text-decoration:none;color:var(--muted);font-size:13.5px;line-height:1.3;transition:.15s;border-left:2px solid transparent}
+  .sidenav a:hover{color:var(--ink);background:rgba(0,0,0,.03)}
+  .sidenav a.active{color:var(--accent-ink);background:rgba(234,75,113,.07);border-left-color:var(--accent);font-weight:600}
+  .sidenav a .nk{font-family:var(--mono);font-size:10px;color:var(--faint);flex:0 0 auto}
+  .sidenav a.active .nk{color:var(--accent)}
+  @media (min-width:1180px){ .sidenav{display:block} }
+
+  /* ---- workflow map ---- */
+  .mapwrap{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px 14px;margin:0 0 22px}
+  .maphead{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin:0 0 12px}
+  .flowmap{display:flex;align-items:stretch;gap:0;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
+  .fnode{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:7px;background:var(--bg);border:1.5px solid var(--line);border-radius:11px;padding:11px 9px;min-width:86px;flex:0 0 auto;cursor:pointer;font-family:inherit;transition:transform .16s ease,border-color .16s,background .16s}
+  .fnode:hover,.fnode:focus-visible{border-color:var(--accent);transform:translateY(-2px);outline:none}
+  .fnode.done{border-color:var(--ok);background:var(--ok-bg)}
+  .fnode .fico{font-size:19px;line-height:1}
+  .fnode .flab{font-size:11.5px;font-weight:600;color:var(--ink);text-align:center;line-height:1.25}
+  .fwire{flex:0 0 16px;align-self:center;height:2px;background:var(--wire);border-radius:2px}
+  .fbranch{flex:0 0 auto;align-self:center;display:flex;flex-direction:column;gap:6px}
+  .fhint{margin:12px 0 0;font-size:13.5px;color:var(--muted);min-height:20px;transition:color .15s}
+  .fhint b{color:var(--ink);font-weight:600}
+
+  /* highlight target step when jumped to */
+  .node.flash .card{border-color:var(--accent);box-shadow:0 0 0 3px rgba(234,75,113,.14)}
+
+  /* time pill on section heads */
+  .tpill{font-family:var(--mono);font-size:11px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:99px;padding:3px 10px;margin-left:auto;white-space:nowrap}
+  .sec-head{align-items:center}
+
   .reveal{opacity:0;transform:translateY(10px);animation:rise .5s ease forwards}
   @keyframes rise{to{opacity:1;transform:none}}
-</style>
-</head>
+</style></head>
 <body>
 
 <header class="bar">
   <div class="bar-inner">
-    <span class="mark"><span class="dot"></span>n8n Lab Guide <small>· Automation Basics Workshop</small></span>
+    <span class="mark"><span class="dot"></span>n8n Lab Guide <small>· Automation Workshop</small></span>
     <span class="prog"><span id="pcount">0 / 0</span><span class="prog-track"><span class="prog-fill" id="pfill"></span></span></span>
   </div>
 </header>
 
+<nav class="sidenav" id="sidenav">
+  <p class="navtitle">Contents</p>
+  <a href="#setup"><span class="nk">00</span> Before you start</a>
+  <a href="#lab1"><span class="nk">01</span> Build with AI</a>
+  <a href="#lab2"><span class="nk">02</span> Financial tracker</a>
+  <a href="#lab3"><span class="nk">03</span> Ship it as a tool</a>
+  <a href="#ref"><span class="nk">REF</span> Reference</a>
+  <a href="#downloads"><span class="nk">⤓</span> Downloads</a>
+  <a href="#explore"><span class="nk">→</span> Explore more</a>
+</nav>
+
 <main>
   <div class="hero reveal">
     <p class="eyebrow">Hands-on · self-paced</p>
-    <h1>Build two <em>AI-powered</em> automations, step by step.</h1>
-    <p class="lede">Follow along at your own pace while the facilitator circulates. You'll build a daily Hacker News digest that summarizes articles with AI and sends them to Telegram, then a full financial tracker that reads your receipts with OCR and warns you when a budget category goes over.</p>
+    <h1>AI builds it. You build it. <em>AI uses it.</em></h1>
+    <p class="lede">Three labs, in that order. <b>Lab 2 is the one you build today</b> — a full expense tracker with budget alerts. Lab 1 is quick enough to try along with if you like, and Lab 3 is a demo you can rebuild afterwards. Every step for all three is written down here.</p>
     <div class="chips">
-      <span class="chip"><b>~65 min</b> hands-on</span>
+      <span class="chip"><b>~50 min</b> hands-on</span>
       <span class="chip">Level <b>Beginner</b></span>
-      <span class="chip">Tools <b>n8n · Telegram · Sheets · Gemini · Mistral</b></span>
+      <span class="chip">Platform <b>n8n Cloud</b></span>
+      <span class="chip">Tools <b>Telegram · Sheets · Gemini · MCP</b></span>
     </div>
-    <p class="howto">Tick each numbered bead as you finish a step — progress is saved on this device. Every snippet has a <b>Copy</b> button. If you fall behind, the finished workflows are downloadable at the bottom — import and catch up.</p>
+    <p class="howto">Tick the numbered beads as you go; progress is saved on this device. Stuck for more than three minutes? Import the finished workflow from the bottom and catch up.</p>
   </div>
 
   <!-- SETUP -->
   <section id="setup">
     <div class="sec-head"><span class="sec-kicker">00</span><h2>Before you start</h2></div>
-    <p class="sec-sub">Five quick things. If you did them before the session, just tick them off.</p>
+    <p class="sec-sub">Five quick things.</p>
     <ul class="setup">
       <li>
         <input type="checkbox" class="ck track" />
-        <span class="txt"><b>Log in to n8n</b><p>Open your n8n Cloud trial (n8n.io) or your internal instance. You should see an empty workflow canvas.</p></span>
+        <span class="txt"><b>Log in to n8n Cloud</b><p>Your free trial workspace at n8n.io. We're on Cloud today because two of the three labs use Cloud-only features — the AI Builder and one-click Google sign-in.</p></span>
       </li>
       <li>
         <input type="checkbox" class="ck track" />
-        <span class="txt"><b>Create a Telegram bot</b><p>In Telegram, message <span class="inline">@BotFather</span> → send <span class="inline">/newbot</span> → copy the <b>bot token</b>. Then send your new bot any message once (so it can reply to you). Finding your chat ID is in the reference at the bottom.</p></span>
+        <span class="txt"><b>Create a Telegram bot</b><p>In Telegram, message <span class="inline">@BotFather</span> → send <span class="inline">/newbot</span> → copy the <b>bot token</b>. Then send your new bot any message once so it can reply to you. Finding your chat ID is in the reference at the bottom.</p></span>
       </li>
       <li>
         <input type="checkbox" class="ck track" />
-        <span class="txt"><b>Copy the budget sheet into your Drive</b><p>Lab 2 uses Google's Monthly-budget template (tabs: Summary · Expenses · Income). Click below to drop your own copy into your Google account.</p>
+        <span class="txt"><b>Copy the budget sheet into your Drive</b><p>Lab 2 and Lab 3 both use it. One click drops your own copy into your Google account.</p>
           <a class="act" href="https://docs.google.com/spreadsheets/d/1MWJ3Zz0AW49h1X9i4YLK6FatkVxKmnKdq3cbcbS6e8A/copy" target="_blank" rel="noopener">Make a copy of the sheet &rarr;</a>
         </span>
       </li>
       <li>
         <input type="checkbox" class="ck track" />
-        <span class="txt"><b>Get a free Gemini API key</b><p>Go to <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → <b>Get API key</b>. Instant, no billing setup. Used for AI summarization (Lab 1) and receipt-data extraction (Lab 2).</p></span>
+        <span class="txt"><b>Get a free Gemini API key</b><p><a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → <b>Get API key</b>. Instant, no billing setup. Used in all three labs.</p></span>
       </li>
       <li>
         <input type="checkbox" class="ck track" />
-        <span class="txt"><b>Get a Mistral API key <span class="inline">Lab 2 bonus</span></b><p>Go to <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a> → API Keys. Used for the receipt <b>OCR</b> step. Skip this if you only plan to build the manual-entry path.</p></span>
+        <span class="txt"><b>Get a Mistral API key <span class="inline">optional</span></b><p><a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a> → API Keys. Only needed for Lab 2's receipt-OCR bonus.</p></span>
       </li>
     </ul>
   </section>
 
   <!-- LAB 1 -->
   <section id="lab1">
-    <div class="sec-head"><span class="sec-kicker">Lab 1</span><h2>Daily Hacker News → AI summary → Telegram</h2></div>
-    <p class="sec-sub">Fetch the top front-page stories, loop over each one, summarize the article with Gemini, and send each summary to your Telegram — formatted, with a link.</p>
+    <div class="sec-head"><span class="sec-kicker">Lab 1</span><h2>Build with AI — then fix what it got wrong</h2><span class="tpill">~7 min · Demo</span></div>
+    <p class="sec-sub">n8n Cloud can generate a workflow from a sentence. You'll see it build a daily Hacker News digest, then review, repair and refine it — because generated isn't the same as correct.</p>
+    <span class="mode try">✋ Try it yourself — optional</span>
+    <!-- <p class="modeline"><b>Steps 1–3 are quick</b> — paste the prompt and watch it build, if you'd like to follow along. Steps 4–7 involve credentials and debugging, so those are easier to just watch; all the detail is here for you to finish later. The main hands-on lab is Lab 2.</p>
 
+        <div class="mapwrap">
+      <p class="maphead">What the AI Builder should produce — check yours has these</p>
+      <div class="flowmap"><button class="fnode" data-step="3" data-hint="<b>Schedule Trigger</b> — fires every morning at 8am. Check the AI actually added a trigger."><span class="fico">🕗</span><span class="flab">Schedule</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Hacker News node</b> — fetches the front-page stories. n8n has a native node, so no URL needed."><span class="fico">🟠</span><span class="flab">Hacker News</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Loop Over Items</b> — processes one story at a time. If this is missing, only one story gets handled."><span class="fico">🔁</span><span class="flab">Loop</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Edit Fields</b> — pulls out the url and title for the next step."><span class="fico">✏️</span><span class="flab">Set</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>HTTP Request</b> — downloads the article page so the AI has something to read."><span class="fico">🌐</span><span class="flab">HTTP</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>LLM Chain + Structured Output Parser</b> — summarises and forces clean JSON. The schema is the part AI often forgets."><span class="fico">✨</span><span class="flab">AI + Schema</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Telegram</b> — sends the formatted summary to your phone, then loops back for the next story."><span class="fico">📨</span><span class="flab">Telegram</span></button></div>
+      <p class="fhint" data-default="Hover a node to see what it does · click to jump to the review step.">Hover a node to see what it does · click to jump to the review step.</p>
+    </div> -->
     <ol class="wire">
       <li class="node"><span class="bead">1</span>
         <div class="card">
-          <div class="top"><h3>Add a Manual Trigger</h3><span class="nodetag">Trigger</span></div>
-          <p>Click <b>Add first step → Trigger manually</b>. We'll swap in a schedule at the end — build and test with the button first.</p>
+          <div class="top"><h3>Open the AI Builder</h3><span class="nodetag">Cloud only</span></div>
+          <p>Create a <b>new workflow</b>. On the blank canvas you'll see the AI Builder prompt box (also reachable from the sparkle / "Build with AI" button). This feature exists only on n8n Cloud — self-hosted instances don't have it.</p>
         </div>
       </li>
       <li class="node"><span class="bead">2</span>
         <div class="card">
-          <div class="top"><h3>Set the input fields</h3><span class="nodetag">Set</span></div>
-          <p>Add an <b>Edit Fields (Set)</b> node. Create one field: <span class="inline">Count</span> = <span class="inline">3</span>. This parameterizes how many stories we fetch — change one value later instead of digging through nodes.</p>
+          <div class="top"><h3>Describe the workflow you want</h3><span class="nodetag">Prompt</span></div>
+          <p>Paste this and send it. Note how specific it is — vague prompts produce vague workflows.</p>
+          <div class="code"><button class="copy">Copy</button><pre>Every morning at 8am, get the top 3 stories from the Hacker News
+front page. For each story, fetch the article page, summarise it in
+1-3 sentences using Google Gemini, and return the result as
+structured JSON with title, url and text. Then send each summary to
+me on Telegram using HTML formatting, with the title in bold and a
+link to read the article.</pre></div>
+          <p>Watch the build phases stream past. Each message you send costs one credit, so prompt deliberately rather than spamming.</p>
         </div>
       </li>
       <li class="node"><span class="bead">3</span>
         <div class="card">
-          <div class="top"><h3>Fetch the front page</h3><span class="nodetag">Hacker News</span></div>
-          <p>Add the <b>Hacker News</b> node — n8n has a native one, no URL needed. Set <b>Resource</b> = <span class="inline">All</span>, <b>Limit</b> = <span class="inline">{{ $json.Count }}</span> (an expression pulling from the Set node), and under <b>Additional Fields → Tags</b> add <span class="inline">front_page</span>. Execute it and inspect the output — this JSON is your data.</p>
+          <div class="top"><h3>Review what it built — the real lesson</h3><span class="nodetag">Read it</span></div>
+          <p>Don't run it yet. Read the canvas first and answer these out loud:</p>
+          <ul>
+            <li>Which node is the <b>trigger</b>? Did it use a schedule?</li>
+            <li>Did it add a <b>loop</b> to handle multiple stories, or does it assume one?</li>
+            <li>How does it fetch the article — a native node, or an <b>HTTP Request</b>?</li>
+            <li>Did it attach a <b>schema / output parser</b> to the AI step, or will the model return free text?</li>
+            <li>Trace the data: does each node's expression match what the previous node actually outputs?</li>
+          </ul>
+          <div class="warn"><b>Expect differences.</b> The AI Builder produces a slightly different workflow every time. Yours won't match your neighbour's — that's normal, and reviewing it is the skill we're practising.</div>
         </div>
       </li>
       <li class="node"><span class="bead">4</span>
         <div class="card">
-          <div class="top"><h3>Loop over the stories</h3><span class="nodetag">Loop Over Items</span></div>
-          <p>Add a <b>Loop Over Items</b> (Split in Batches) node. It has <b>two outputs</b>: the top one fires when the loop is <i>done</i>, the bottom one runs <i>each item</i>. Connect the <b>loop</b> output to the next step — and at the end we'll wire the last node back into this one to process the next story.</p>
+          <div class="top"><h3>Add what AI cannot know</h3><span class="nodetag">Credentials</span></div>
+          <p>The builder wires up logic, but it can never supply your secrets. Open each node that needs one and connect:</p>
+          <ul>
+            <li><b>Google Gemini</b> credential — your AI Studio key</li>
+            <li><b>Telegram</b> credential — your bot token, plus your <b>Chat ID</b></li>
+          </ul>
         </div>
       </li>
       <li class="node"><span class="bead">5</span>
         <div class="card">
-          <div class="top"><h3>Pick out the url + title</h3><span class="nodetag">Set</span></div>
-          <p>Add an <b>Edit Fields (Set)</b> node with two fields:</p>
-          <div class="code"><button class="copy">Copy</button><pre>url   = {{ $json._highlightResult.url.value }}
-title = {{ $json._highlightResult.title.value }}</pre></div>
+          <div class="top"><h3>Run it — and debug the first failure</h3><span class="nodetag">Execute</span></div>
+          <p>Click <b>Execute Workflow</b>. There's a good chance something breaks on the first run. That's the most useful minute of this lab.</p>
+          <p>Find the red node, open it, and read the <b>Input</b> and <b>Output</b> panels. Common fixes: an expression pointing at a field that doesn't exist, a missing loop, or the AI step returning prose instead of JSON.</p>
+          <div class="check"><b>Checkpoint:</b> when the digest lands on your phone, notice what just happened — AI wrote the workflow, but <i>you</i> understood the data flow well enough to fix it. That's the skill that doesn't go obsolete.</div>
         </div>
       </li>
       <li class="node"><span class="bead">6</span>
         <div class="card">
-          <div class="top"><h3>Fetch the article itself</h3><span class="nodetag">HTTP Request</span></div>
-          <p>Add an <b>HTTP Request</b> node with <b>URL</b> = <span class="inline">{{ $json.url }}</span> — it downloads the actual article page for the AI to read.</p>
-          <p>In the node settings, turn on <b>Retry on Fail</b> and <b>Always Output Data</b> — real websites time out and block bots, and we don't want one grumpy site to kill the whole run.</p>
+          <div class="top"><h3>Refine by prompt</h3><span class="nodetag">Iterate</span></div>
+          <p>The builder also edits existing workflows. Send it a follow-up:</p>
+          <div class="code"><button class="copy">Copy</button><pre>Add "Retry on Fail" and "Always Output Data" to the HTTP Request
+node that fetches the article, so one slow website doesn't kill
+the whole run.</pre></div>
+          <p>Watch it patch the canvas in place. Now you have two ways to work: prompt it, or edit by hand. Real projects use both.</p>
         </div>
       </li>
       <li class="node"><span class="bead">7</span>
         <div class="card">
-          <div class="top"><h3>Summarize with AI</h3><span class="nodetag">LLM Chain + Gemini</span></div>
-          <p>Add a <b>Basic LLM Chain</b> node. Attach a <b>Google Gemini Chat Model</b> to it (create a credential with your AI Studio key) and set the prompt to:</p>
-          <div class="code"><button class="copy">Copy</button><pre>Extract a human readable content and summarise it in 1-3 concise sentence.
-
-Here's the context :
-
-{{ $json.data }}</pre></div>
-          <p>Enable <b>Require Specific Output Format</b> and attach a <b>Structured Output Parser</b> with this schema — it forces the model to return clean JSON we can rely on downstream:</p>
-          <div class="code"><button class="copy">Copy</button><pre>{
-  "type": "object",
-  "properties": {
-    "title": { "type": "string" },
-    "url":   { "type": "string" },
-    "text":  { "type": "string" }
-  }
-}</pre></div>
-        </div>
-      </li>
-      <li class="node"><span class="bead">8</span>
-        <div class="card">
-          <div class="top"><h3>Send to Telegram — and close the loop</h3><span class="nodetag">Telegram</span></div>
-          <p>Add a <b>Telegram → Send Message</b> node. Create a credential with your bot token, set your <b>Chat ID</b>, switch <b>Parse Mode</b> to <span class="inline">HTML</span>, and use this text:</p>
-          <div class="code"><button class="copy">Copy</button><pre>&lt;b&gt;{{ $json.output.title }}&lt;/b&gt;
-
-{{ $json.output.text }}
-
-&lt;a href="{{ $json.output.url }}"&gt;Read Article&lt;/a&gt;</pre></div>
-          <p>Finally, connect the Telegram node's output <b>back into Loop Over Items</b> — that's what advances the loop to the next story. Hit <b>Execute Workflow</b>: three summaries should land on your phone, one by one.</p>
-          <div class="check"><b>Checkpoint:</b> You just built fetch → loop → enrich → AI-summarize → notify. The Structured Output Parser is the trick that makes AI output safe to wire into normal nodes.</div>
-        </div>
-      </li>
-      <li class="node"><span class="bead">9</span>
-        <div class="card">
-          <div class="top"><h3>Make it daily (optional)</h3><span class="nodetag">Schedule</span></div>
-          <p>Add a <b>Schedule Trigger</b> set to <b>every day at 08:00</b> and connect it to the Set node (it can live alongside the Manual Trigger). Flip the workflow <b>Active</b> — your digest now delivers itself every morning.</p>
+          <div class="top"><h3>Compare with the reference</h3><span class="nodetag">Optional</span></div>
+          <p>Download <span class="inline">Daily_Hacker_News.json</span> from the bottom of this page and import it. Compare the two — where did the AI make different choices than a human? Neither is automatically better, but the differences are interesting.</p>
         </div>
       </li>
     </ol>
@@ -288,9 +332,16 @@ Here's the context :
 
   <!-- LAB 2 -->
   <section id="lab2">
-    <div class="sec-head"><span class="sec-kicker">Lab 2</span><h2>Financial tracker + budget alerts</h2></div>
+    <div class="sec-head"><span class="sec-kicker">Lab 2</span><h2>Financial tracker + budget alerts</h2><span class="tpill">~35 min · DIY</span></div>
     <p class="sec-sub">A form logs expenses and income into Google's Monthly-budget sheet, and Telegram warns you the moment any category overspends. Part A is the full manual-entry path — build it end to end. Part B adds receipt OCR so a photo replaces typing.</p>
+    <span class="mode build">🔨 BUILD IT YOURSELF</span>
+    <!-- <p class="modeline">This is the hands-on lab. Work through Part A at your own pace — the facilitator is circulating. Part B is a bonus if you finish early.</p>
 
+        <div class="mapwrap">
+      <p class="maphead">What you're building — click any node to jump to that step</p>
+      <div class="flowmap"><button class="fnode" data-step="1" data-hint="<b>Form Trigger</b> — your expense intake form: type, category, amount, receipt."><span class="fico">📝</span><span class="flab">Form</span></button><span class="fwire"></span><button class="fnode" data-step="2" data-hint="<b>IF</b> — was a photo uploaded? Yes goes to the OCR path, no goes to manual entry."><span class="fico">🔀</span><span class="flab">IF receipt?</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Edit Fields</b> — shapes the form data into the columns the sheet expects."><span class="fico">✏️</span><span class="flab">Set Fields</span></button><span class="fwire"></span><button class="fnode" data-step="4" data-hint="<b>IF</b> — is this an Expense or Income? Routes to the right tab."><span class="fico">🔀</span><span class="flab">IF type?</span></button><span class="fwire"></span><button class="fnode" data-step="5" data-hint="<b>Google Sheets</b> — writes the row. Remember Header Row = 4."><span class="fico">📗</span><span class="flab">Append row</span></button><span class="fwire"></span><button class="fnode" data-step="7" data-hint="<b>Google Sheets</b> — reads the Summary tab, where the sheet has already done the budget maths."><span class="fico">📖</span><span class="flab">Read summary</span></button><span class="fwire"></span><button class="fnode" data-step="8" data-hint="<b>IF</b> — is Diff. below zero? That means the category overspent."><span class="fico">🔀</span><span class="flab">IF over?</span></button><span class="fwire"></span><button class="fnode" data-step="9" data-hint="<b>Aggregate</b> — combines every over-budget category into one item, so you get one alert."><span class="fico">🧲</span><span class="flab">Aggregate</span></button><span class="fwire"></span><button class="fnode" data-step="10" data-hint="<b>Telegram</b> — sends the over-budget warning to your phone."><span class="fico">🚨</span><span class="flab">Telegram</span></button></div>
+      <p class="fhint" data-default="Hover a node to see what it does · click to jump to that step.">Hover a node to see what it does · click to jump to that step.</p>
+    </div> -->
     <ol class="wire">
       <li class="node"><span class="bead">1</span>
         <div class="card">
@@ -445,6 +496,89 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
     </div>
   </section>
 
+  <!-- LAB 3 -->
+  <section id="lab3">
+    <div class="sec-head"><span class="sec-kicker">Lab 3</span><h2>Ship it as a tool — MCP</h2><span class="tpill">~8 min · Demo</span></div>
+    <p class="sec-sub">MCP (Model Context Protocol) is the open standard that lets AI models call external tools. Your expense data becomes an MCP tool, and an AI agent uses it — the moment your automation stops being something you run and becomes something AI can run.</p>
+    <span class="mode watch">👀 Demo — reference for later</span>
+    <!-- <p class="modeline">Watch this one in the session — then the full steps are here so you can point it at your own workflow afterwards. It takes about 20 minutes on your own.</p>
+
+        <div class="mapwrap">
+      <p class="maphead">Two workflows — the server side, then the client side</p>
+      <div class="flowmap"><button class="fnode" data-step="1" data-hint="<b>MCP Server Trigger</b> — waits for an AI client to call in, instead of a schedule or a form."><span class="fico">🔌</span><span class="flab">MCP Server</span></button><span class="fwire"></span><button class="fnode" data-step="2" data-hint="<b>Google Sheets tool</b> — the capability you expose, named get_expenses."><span class="fico">📗</span><span class="flab">Sheets tool</span></button><span class="fwire"></span><button class="fnode" data-step="3" data-hint="<b>Authentication</b> — off by default. Always add a token before going live."><span class="fico">🔐</span><span class="flab">Bearer auth</span></button><span class="fwire"></span><button class="fnode" data-step="5" data-hint="<b>Chat Trigger + AI Agent</b> — the client side, with Gemini as the brain."><span class="fico">💬</span><span class="flab">Chat + Agent</span></button><span class="fwire"></span><button class="fnode" data-step="6" data-hint="<b>MCP Client Tool</b> — connects to your server and discovers its tools automatically."><span class="fico">🧩</span><span class="flab">MCP Client</span></button></div>
+      <p class="fhint" data-default="Hover a node to see what it does · click to jump to that step.">Hover a node to see what it does · click to jump to that step.</p>
+    </div> -->
+    <ol class="wire">
+      <li class="node"><span class="bead">1</span>
+        <div class="card">
+          <div class="top"><h3>Create an MCP server</h3><span class="nodetag">MCP Server Trigger</span></div>
+          <p>New workflow → add an <b>MCP Server Trigger</b>. It's a trigger, but unlike the others it doesn't wait for a schedule or a form — it waits for an <b>AI client</b> to call it.</p>
+          <p>Notice it gives you <b>two URLs</b>: a <b>Test URL</b> (works while you're building) and a <b>Production URL</b> (only live once the workflow is Active). Copy both somewhere handy.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">2</span>
+        <div class="card">
+          <div class="top"><h3>Attach a tool to expose</h3><span class="nodetag">Google Sheets</span></div>
+          <p>Unlike a normal trigger, the MCP Server Trigger connects only to <b>tool</b> nodes. Attach a <b>Google Sheets tool</b> → operation <b>Get Rows</b> → your copy of the budget sheet, <b>Expenses</b> tab (remember: <b>Header Row = 4</b>).</p>
+          <p>Name and describe it clearly — the AI reads these to decide when to call it:</p>
+          <div class="code"><button class="copy">Copy</button><pre>Name:        get_expenses
+Description: Returns all logged expenses, with date,
+             category and amount. Use this to answer
+             questions about spending.</pre></div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">3</span>
+        <div class="card">
+          <div class="top"><h3>Lock the door</h3><span class="nodetag">Security</span></div>
+          <p>In the MCP Server Trigger, set <b>Authentication</b> to <b>Bearer</b> and create a token. Save it — you'll need it in a moment.</p>
+          <div class="warn"><b>Why this matters:</b> the default authentication is <b>none</b>. An unauthenticated MCP endpoint means anyone who discovers the URL can call your workflow and read your data. Always turn auth on.</div>
+        </div>
+      </li>
+      <li class="node"><span class="bead">4</span>
+        <div class="card">
+          <div class="top"><h3>Activate it</h3><span class="nodetag">Go live</span></div>
+          <p>Flip the workflow to <b>Active</b> (Publish). Your <b>Production URL</b> is now a live MCP server. Anything that speaks MCP can discover and call <span class="inline">get_expenses</span>.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">5</span>
+        <div class="card">
+          <div class="top"><h3>Now build the client side</h3><span class="nodetag">AI Agent</span></div>
+          <p>Create a <b>second workflow</b>: <b>Chat Trigger</b> → <b>AI Agent</b> → attach a <b>Google Gemini Chat Model</b>. This gives you a chat box right on the canvas — no Telegram needed.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">6</span>
+        <div class="card">
+          <div class="top"><h3>Connect the agent to your MCP server</h3><span class="nodetag">MCP Client Tool</span></div>
+          <p>On the agent's <b>Tool</b> slot, add an <b>MCP Client Tool</b>. Point it at the <b>Production URL</b> from step 4, set authentication to <b>Bearer</b>, and paste the same token.</p>
+          <p>The agent will now <b>discover</b> whatever tools that server exposes — you don't wire them one by one. That's the whole point of the protocol.</p>
+        </div>
+      </li>
+      <li class="node"><span class="bead">7</span>
+        <div class="card">
+          <div class="top"><h3>Talk to your own data</h3><span class="nodetag">Test</span></div>
+          <p>Open the chat panel and ask:</p>
+          <div class="code"><button class="copy">Copy</button><pre>What did I spend on food this month?</pre></div>
+          <p>Watch the execution: the agent decides it needs a tool, calls <span class="inline">get_expenses</span> across MCP, reads the rows, and answers in plain English. Try a follow-up like <i>"and which category was highest?"</i></p>
+          <div class="check"><b>Checkpoint:</b> you just built both halves of an MCP integration. Your n8n workflow is the <b>server</b> (it provides a tool); your agent is the <b>client</b> (it consumes one). Same protocol, opposite ends.</div>
+        </div>
+      </li>
+    </ol>
+
+    <div class="bonus">
+      <p class="tagline">Finale · your workflow becomes Claude's tool</p>
+      <ol class="wire">
+        <li class="node"><span class="bead">8</span>
+          <div class="card">
+            <div class="top"><h3>Watch the facilitator connect Claude Desktop</h3><span class="nodetag">Demo</span></div>
+            <p>The same Production URL and Bearer token can be added to <b>Claude Desktop</b> as an MCP server. Claude then sees <span class="inline">get_expenses</span> in its tool list and answers the exact same question — reading from your Google Sheet, through your n8n workflow.</p>
+            <p>Nothing about the workflow changed. That's the point: build a tool once, and any MCP-speaking AI can use it.</p>
+            <div class="check"><b>The takeaway:</b> n8n and AI assistants aren't competitors. Assistants are great at reasoning; n8n is great at <i>doing things reliably, on a schedule, with scoped access</i>. MCP is the handshake between them — and you're now on the building side of it.</div>
+          </div>
+        </li>
+      </ol>
+    </div>
+  </section>
+
   <!-- REFERENCE -->
   <section id="ref">
     <div class="sec-head"><span class="sec-kicker">Ref</span><h2>Copy-paste reference</h2></div>
@@ -459,27 +593,25 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
         <div class="code"><button class="copy">Copy</button><pre>https://api.telegram.org/bot&lt;YOUR_BOT_TOKEN&gt;/getUpdates</pre></div>
         <ol start="3"><li>Find <span class="inline">"chat":{"id": ...}</span> — that number is your chat ID.</li></ol>
       </div>
-      <div class="refcard">
+      <!-- <div class="refcard">
         <b>API keys</b>
         <p><b>Gemini</b> — <a href="https://aistudio.google.com" target="_blank" rel="noopener">aistudio.google.com</a> → Get API key (credential type: Google Gemini/PaLM).<br>
         <b>Mistral</b> — <a href="https://console.mistral.ai" target="_blank" rel="noopener">console.mistral.ai</a> → API Keys (used as a Bearer Auth credential in the HTTP Request nodes).</p>
-      </div>
-      <div class="refcard">
+      </div> -->
+      <!-- <div class="refcard">
         <b>Budget sheet quirks</b>
-        <p>Tabs: <b>Summary</b> (planned vs actual, the <span class="inline">Diff.</span> column), <b>Expenses</b> and <b>Income</b> (tables start at <b>row 4</b> — set Header Row = 4 in both Append nodes). Summary read range: <span class="inline">B25:F41</span>.</p>
+        <p>Tabs: <b>Summary</b> (planned vs actual, the <span class="inline">Diff.</span> column), <b>Expenses</b> and <b>Income</b> (tables start at <b>row 4</b> — set Header Row = 4 in the Append and Get nodes). Summary read range: <span class="inline">B25:F41</span>.</p>
+      </div> -->
+      <div class="refcard">
+        <b>MCP troubleshooting</b>
+        <p><b>Agent can't see the tool?</b> The MCP server workflow must be <b>Active</b>, and the client must use the <b>Production URL</b> — the Test URL only works while you're actively listening in the editor.</p>
+        <p><b>401 / unauthorized?</b> The Bearer token in the MCP Client Tool must match the one in the MCP Server Trigger exactly.</p>
+        <p><b>Tool called but returns nothing?</b> Check the Google Sheets tool's Header Row setting and that it points at your own copy of the sheet.</p>
       </div>
       <div class="refcard">
         <b>Google Sheets credential — two paths</b>
-        <p><b>n8n Cloud (today's default):</b> in the Google Sheets node → Credential → Create New → just click <b>Sign in with Google</b>. No client ID needed — n8n Cloud handles the OAuth app for you.</p>
-        <p><b>Self-hosted n8n (your internal instance):</b> you need your own Google OAuth app. In the n8n credential dialog, copy the <b>OAuth Redirect URL</b>, then in <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a>:</p>
-        <ol>
-          <li>Create a project (e.g. <span class="inline">n8n-workshop</span>) and select it.</li>
-          <li>APIs &amp; Services → <b>Library</b> → enable <b>Google Sheets API</b> and <b>Google Drive API</b>.</li>
-          <li><b>OAuth consent screen</b> → User type <b>External</b> → fill app name + email → save. Under <b>Audience → Test users</b>, add your own Gmail (skipping this causes "Access denied").</li>
-          <li><b>Credentials</b> → + Create credentials → <b>OAuth client ID</b> → type <b>Web application</b> → paste the n8n Redirect URL into <b>Authorized redirect URIs</b> → Create.</li>
-          <li>Copy the <b>Client ID</b> and <b>Client Secret</b> immediately (the secret isn't shown again) into the n8n credential → <b>Sign in with Google</b> → past the "unverified app" warning → save.</li>
-        </ol>
-        <p>Note: in Testing mode the token expires after ~7 days — just reconnect the credential. The same client ID/secret works for Drive, Gmail, and Calendar nodes too.</p>
+        <p><b>n8n Cloud (what we use today):</b> in the Google Sheets node → Credential → Create New → just click <b>Sign in with Google</b>. No client ID needed.</p>
+        <p><b>Self-hosted n8n (for later):</b> you'd need your own Google OAuth app. In the credential dialog copy the <b>OAuth Redirect URL</b>, then in <a href="https://console.cloud.google.com" target="_blank" rel="noopener">Google Cloud Console</a>: create a project → enable <b>Google Sheets API</b> + <b>Google Drive API</b> → configure the <b>OAuth consent screen</b> (External; add your Gmail under Audience → Test users) → <b>Credentials → OAuth client ID → Web application</b> → paste the redirect URL → copy the <b>Client ID</b> and <b>Client Secret</b> back into n8n. Testing-mode tokens expire after ~7 days.</p>
       </div>
       <div class="refcard">
         <b>Fell behind? Import the finished workflow</b>
@@ -509,52 +641,51 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
   <!-- EXPLORE MORE -->
   <section id="explore">
     <div class="sec-head"><span class="sec-kicker">Next</span><h2>Explore more: the template library</h2></div>
-    <p class="sec-sub">You rarely start from a blank canvas. n8n has 5,000+ ready-made workflows you can import and adapt — here are a few that show how far the same node-and-tool pattern scales.</p>
+    <p class="sec-sub">You rarely start from a blank canvas. n8n has thousands of ready-made workflows you can import and adapt — here are a few that show how far the same node-and-tool pattern scales.</p>
     <div class="explore">
-      <a class="xcard" href="https://n8n.io/workflows/2090-chat-with-a-database-using-ai/" target="_blank" rel="noopener">
+      <!-- <a class="xcard" href="https://n8n.io/workflows/2090-chat-with-a-database-using-ai/" target="_blank" rel="noopener">
         <span class="xtag">Agentic</span>
-        <span class="xbody"><b>Chat with a database using AI</b><span>An AI agent that turns plain-English questions into SQL and answers from a live database — the same nodes you used today, plus a tool the model drives itself.</span></span>
+        <span class="xbody"><b>Chat with a database using AI</b><span>An AI agent that turns plain-English questions into SQL and answers from a live database — the same agent-and-tool pattern you built in Lab 3, pointed at Postgres.</span></span>
+        <span class="xarr">&#8599;</span>
+      </a> -->
+      <a class="xcard" href="https://n8n.io/workflows/3770-build-your-own-n8n-workflows-mcp-server/" target="_blank" rel="noopener">
+        <span class="xtag">MCP</span>
+        <span class="xbody"><b>Build your own n8n workflows MCP server</b><span>Goes further than Lab 3 — lets an AI client discover, manage and run <i>all</i> your workflows through one MCP endpoint.</span></span>
         <span class="xarr">&#8599;</span>
       </a>
-      <a class="xcard" href="https://n8n.io/workflows/categories/devops/" target="_blank" rel="noopener">
+      <!-- <a class="xcard" href="https://n8n.io/workflows/categories/devops/" target="_blank" rel="noopener">
         <span class="xtag">Dev / Ops</span>
-        <span class="xbody"><b>DevOps &amp; engineering workflows</b><span>GitHub/GitLab notifications, PR and issue automation, CI/CD alerts, incident routing — the automations that live closest to our day job.</span></span>
+        <span class="xbody"><b>DevOps &amp; engineering workflows</b><span>GitHub/GitLab notifications, PR and issue automation, CI/CD alerts, incident routing — the automations closest to our day job.</span></span>
         <span class="xarr">&#8599;</span>
-      </a>
-      <a class="xcard" href="https://n8n.io/workflows/categories/ai/" target="_blank" rel="noopener">
-        <span class="xtag">AI agents</span>
-        <span class="xbody"><b>AI agent workflows</b><span>Classify-and-route, summarization, RAG over your own docs, multi-tool agents — where automation starts making decisions, not just moving data.</span></span>
-        <span class="xarr">&#8599;</span>
-      </a>
+      </a> -->
       <a class="xcard" href="https://n8n.io/workflows/" target="_blank" rel="noopener">
         <span class="xtag">Browse all</span>
-        <span class="xbody"><b>The full template library</b><span>10,000+ workflows across every category. Search for something in your own work, import the JSON, and adapt it.</span></span>
+        <span class="xbody"><b>The full template library</b><span>Thousands of workflows across every category. Search for something in your own work, import the JSON, and adapt it.</span></span>
         <span class="xarr">&#8599;</span>
       </a>
     </div>
-    <p class="xnote"><b>Import, adapt, ship.</b> Your challenge: find one repetitive task in your own work, search the library for something close, and make it yours.</p>
+    <p class="xnote"><b>Import, adapt, ship.</b> Find one repetitive task in your own work, search the library for something close, and make it yours. Share what you build.</p>
   </section>
 
   <footer>
-    <p>n8n Automation Basics · Internal workshop lab guide</p>
+    <p>n8n Automation Workshop · Internal lab guide. AI builds it, you build it, AI uses it.</p>
   </footer>
 </main>
 
 <script>
-  // Copy buttons
+  /* ---- copy buttons ---- */
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var pre = btn.parentElement.querySelector('pre');
-      var text = pre.innerText;
-      navigator.clipboard.writeText(text).then(function(){
+      navigator.clipboard.writeText(pre.innerText).then(function(){
         var old = btn.textContent; btn.textContent = 'Copied'; btn.classList.add('ok');
         setTimeout(function(){ btn.textContent = old; btn.classList.remove('ok'); }, 1400);
       }).catch(function(){ btn.textContent = 'Copy failed'; });
     });
   });
 
-  // Give every lab step a clickable "bead" that marks it done
-  document.querySelectorAll('#lab1 .node, #lab2 .node').forEach(function(node){
+  /* ---- per-step tracking beads ---- */
+  document.querySelectorAll('#lab1 .node, #lab2 .node, #lab3 .node').forEach(function(node){
     var bead = node.querySelector('.bead');
     var cb = document.createElement('input');
     cb.type = 'checkbox'; cb.className = 'track'; cb.style.display = 'none';
@@ -564,9 +695,8 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
     bead.addEventListener('click', function(){ cb.checked = !cb.checked; update(); });
   });
 
-  // Single source of truth for all trackable checkboxes (setup + steps), in DOM order
   var boxes = Array.prototype.slice.call(document.querySelectorAll('.track'));
-  var KEY = 'n8n-lab-progress-v2';
+  var KEY = 'n8n-lab-progress-v4';
   var store = {
     get: function(){ try { return JSON.parse(localStorage.getItem(KEY) || '[]'); } catch(e){ return []; } },
     set: function(v){ try { localStorage.setItem(KEY, JSON.stringify(v)); } catch(e){} }
@@ -583,15 +713,69 @@ Category    = {{ $('On form submission').item.json.Category }}</pre></div>
     var pct = boxes.length ? Math.round(done.length / boxes.length * 100) : 0;
     document.getElementById('pcount').textContent = done.length + ' / ' + boxes.length;
     document.getElementById('pfill').style.width = pct + '%';
+    syncMaps();
   }
 
-  // Restore saved progress, then wire change handlers once
   var saved = store.get();
   boxes.forEach(function(b, i){
     if (saved.indexOf(i) !== -1) b.checked = true;
     b.addEventListener('change', update);
   });
+
+  /* ---- workflow maps: hover to explain, click to jump ---- */
+  function stepsIn(section){ return section.querySelectorAll('.node'); }
+
+  document.querySelectorAll('.mapwrap').forEach(function(wrap){
+    var section = wrap.closest('section');
+    var hint = wrap.querySelector('.fhint');
+    var def = hint.getAttribute('data-default');
+
+    wrap.querySelectorAll('.fnode').forEach(function(fn){
+      var show = function(){ hint.innerHTML = fn.getAttribute('data-hint'); };
+      var reset = function(){ hint.innerHTML = def; };
+      fn.addEventListener('mouseenter', show);
+      fn.addEventListener('focus', show);
+      fn.addEventListener('mouseleave', reset);
+      fn.addEventListener('blur', reset);
+
+      fn.addEventListener('click', function(){
+        var idx = parseInt(fn.getAttribute('data-step'), 10) - 1;
+        var target = stepsIn(section)[idx];
+        if (!target) return;
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 88;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+        target.classList.add('flash');
+        setTimeout(function(){ target.classList.remove('flash'); }, 1600);
+      });
+    });
+  });
+
+  /* mirror step completion onto the map nodes */
+  function syncMaps(){
+    document.querySelectorAll('.mapwrap').forEach(function(wrap){
+      var section = wrap.closest('section');
+      var steps = stepsIn(section);
+      wrap.querySelectorAll('.fnode').forEach(function(fn){
+        var idx = parseInt(fn.getAttribute('data-step'), 10) - 1;
+        var st = steps[idx];
+        if (st && st.classList.contains('done')) fn.classList.add('done');
+        else fn.classList.remove('done');
+      });
+    });
+  }
+
+  /* ---- side nav scroll spy ---- */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('.sidenav a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); });
+  function spy(){
+    var pos = window.pageYOffset + 140, current = 0;
+    sections.forEach(function(sec, i){ if (sec && sec.offsetTop <= pos) current = i; });
+    navLinks.forEach(function(a, i){ a.classList.toggle('active', i === current); });
+  }
+  window.addEventListener('scroll', spy, { passive: true });
+
   update();
+  spy();
 </script>
 </body>
 </html>
